@@ -6,6 +6,21 @@ A curated list of datasets for training GUI agents—AI systems that automate in
 
 ## 2026
 
+- **ScreenSpot-Efficiency (SS-E)**
+  - *Description*: A GUI grounding benchmark evaluating localization accuracy and interaction latency relative to human experts across desktop and mobile platforms.
+  - *Data*: 9,160 grounding tasks from real screen recordings, spanning 36 scenario types across Windows, macOS, Ubuntu, iOS, iPadOS, and Android, with human expert completion-time annotations.
+  - *URL*: https://arxiv.org/abs/2611.41659 ; https://huggingface.co/datasets/DDAI-D/ScreenSpot-Efficiency
+
+- **MemU-Bench**
+  - *Description*: A memory-centric mobile GUI benchmark testing whether agents can recover missing context from long user interaction histories and complete vague tasks.
+  - *Data*: 118 tasks grounded in 29 long-horizon user trajectories, with outcome verification against serialized application databases.
+  - *URL*: https://arxiv.org/abs/2611.00191
+
+- **ScreenRef (GroundGUI)**
+  - *Description*: A large cross-platform GUI grounding training dataset for supervised fine-tuning and reinforcement learning across desktop, web, and mobile interfaces.
+  - *Data*: 586K screenshots and more than 633K referring-expression instances with point or bounding-box annotations, covering text recognition, visual matching, spatial reasoning, and refusal cases.
+  - *URL*: https://arxiv.org/abs/2610.19100 ; https://github.com/PrentisAI/GroundGUI
+
 - **AnyAppBench**
   - *Description*: A live Android benchmark for measuring whether mobile GUI agents can transfer the same user goal across different apps instead of memorizing one interface.
   - *Data*: Category-controlled tasks with matched goals executed on interchangeable Android applications; includes controlled UI-variation tests.
@@ -16,20 +31,40 @@ A curated list of datasets for training GUI agents—AI systems that automate in
   - *Data*: 250 tasks, with 50 tasks each for Ubuntu, macOS, Windows, Android, and Web; includes programmatic and visual assertions.
   - *URL*: https://arxiv.org/abs/2609.22000 ; https://huggingface.co/datasets/Qwen/RecreationBench
 
+- **AppSim-Bench**
+  - *Description*: A reproducible mobile GUI benchmark using controllable simulations of real-world apps to reduce instability from ads, recommendations, and changing online content.
+  - *Data*: 557 tasks across 17 Chinese and English apps, with controllable backend states and automated outcome verification.
+  - *URL*: https://arxiv.org/abs/2609.07712 ; https://github.com/Acrab-Agentic-Labs/AppSim
+
 - **MobileWorldSafety**
   - *Description*: A safety benchmark for evaluating mobile GUI agents under environmental prompt-injection attacks embedded in ordinary Android app content.
   - *Data*: 142 risk tasks on real Android applications, with programmatic final-state risk indicators and a two-stage verifier.
   - *URL*: https://arxiv.org/abs/2608.17659
 
-- **AgentCIBench**
-  - *Description*: A privacy benchmark testing whether computer-use agents preserve contextual integrity across personal applications.
-  - *Data*: Executable, deterministically scored scenarios covering visual co-location, task-ambiguity oversharing, and recipient misalignment; includes a 50-scenario end-to-end UI subset.
-  - *URL*: https://arxiv.org/abs/2606.23189 ; https://huggingface.co/datasets/UKPLab/agentcibench
+- **Act2Intention Bench**
+  - *Description*: A mobile GUI dataset and benchmark for proactive agents that infer and execute user intentions from continuous histories of GUI actions.
+  - *Data*: 360 user personas, 72,511 intentions, and more than 700,000 actions across 52 mobile apps, supporting intent understanding, prediction, and execution.
+  - *URL*: https://arxiv.org/abs/2608.14132
+
+- **ParaGUIBench**
+  - *Description*: A desktop benchmark for parallel computer-use agents that divide GUI workloads among multiple desktop instances.
+  - *Data*: 233 tasks across six categories, with multi-device Docker infrastructure, a shared filesystem, and metrics for success, step reduction, and token cost.
+  - *URL*: https://arxiv.org/abs/2607.22689
+
+- **VeriGen Tasks (SCALECUA)**
+  - *Description*: An RLVR-oriented corpus of automatically generated GUI tasks with executable verifiers for OSWorld and ScienceBoard, distinct from the 2025 OpenGVLab ScaleCUA-Data project.
+  - *Data*: 27,867 tasks in the reported public release: 24,655 generated verifiable tasks and 3,212 trajectory-guided RL tasks, spanning OSWorld (22,338) and ScienceBoard (5,529).
+  - *URL*: https://arxiv.org/abs/2607.11185 ; https://github.com/THUDM/SCALE-CUA ; https://huggingface.co/datasets/extreme1228/ScaleCUA
 
 - **GUI vs. CLI Matched Benchmark**
   - *Description*: A controlled benchmark comparing screen-only GUI agents with skill-mediated CLI agents under identical goals, initial states, and final-state verifiers.
   - *Data*: 440 desktop tasks across 18 applications and 12 workflow categories.
   - *URL*: https://arxiv.org/abs/2606.24551
+
+- **AgentCIBench**
+  - *Description*: A privacy benchmark testing whether computer-use agents preserve contextual integrity across personal applications.
+  - *Data*: Executable, deterministically scored scenarios covering visual co-location, task-ambiguity oversharing, and recipient misalignment; includes a 50-scenario end-to-end UI subset.
+  - *URL*: https://arxiv.org/abs/2606.23189 ; https://huggingface.co/datasets/UKPLab/agentcibench
 
 - **MacAgentBench**
   - *Description*: A real-world macOS benchmark supporting modern computer-use frameworks and fine-grained partial-progress evaluation.
@@ -50,6 +85,16 @@ A curated list of datasets for training GUI agents—AI systems that automate in
   - *Description*: A benchmark and training dataset for drag-based GUI grounding, complementing the predominantly click-focused GUI literature.
   - *Data*: 286K training screenshots, 3.5M training tasks, and a 2,000-example evaluation suite across text highlighting, spreadsheet selection, element resizing, and sliders.
   - *URL*: https://arxiv.org/abs/2606.06322 ; https://huggingface.co/datasets/Hcompany/DragOn
+
+- **GUI-HalluBench**
+  - *Description*: A benchmark dedicated to hallucination in GUI grounding, separating structural screen parsing from grounding under hallucination-inducing conditions.
+  - *Data*: Two complementary subsets: GUI parsing and hallucination-focused grounding, with public evaluation code and data.
+  - *URL*: https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Exposing_and_Evaluating_Hallucinations_for_GUI_Grounding_CVPR_2026_paper.pdf ; https://github.com/ant-research/GUIHalluBench
+
+- **GUI-CIDER Synthesized Knowledge Data**
+  - *Description*: A mid-training corpus derived from GUI trajectories that provides explicit planning and causal knowledge to improve GUI-agent reasoning.
+  - *Data*: Synthesized static planning and dynamic causal knowledge, filtered using causal structure and density-aware exemplar selection; exact sample count not disclosed in the research report.
+  - *URL*: https://arxiv.org/abs/2605.28534 ; https://github.com/Wuzheng02/GUI-CIDER ; https://huggingface.co/datasets/wuuuuuz/GUI-CIDER
 
 - **AndroidDaily**
   - *Description*: A verifiable benchmark for mobile GUI agents on real-world closed-source Android applications, emphasizing automated result verification without human judges.
@@ -96,15 +141,15 @@ A curated list of datasets for training GUI agents—AI systems that automate in
   - *Data*: The paper introduces 283 tasks across 163 production websites; the continuously maintained public leaderboard may expose a smaller active subset.
   - *URL*: https://arxiv.org/abs/2604.08523 ; https://claw-bench.com/
 
+- **VenusBench-Mobile**
+  - *Description*: A challenging, user-centric online benchmark with capability diagnostics for perception, understanding, decision-making, action, and memory.
+  - *Data*: 149 primary tasks across 27 open-source Android apps, 10 intent categories, and roughly 80 environment variations.
+  - *URL*: https://arxiv.org/abs/2604.06182 ; https://github.com/inclusionAI/UI-Venus/tree/VenusBench-Mobile
+
 - **CUA-World (Gym-Anything)**
   - *Description*: A large interactive computer-use dataset automatically built by converting professional software into executable agent environments.
   - *Data*: More than 10,000 long-horizon tasks across 200 software applications and all 22 major occupational groups, plus a 200-task CUA-World-Long subset.
   - *URL*: https://arxiv.org/abs/2604.06126 ; https://cmu-l3.github.io/gym-anything/
-
-- **GUI-HalluBench**
-  - *Description*: A benchmark dedicated to hallucination in GUI grounding, separating structural screen parsing from grounding under hallucination-inducing conditions.
-  - *Data*: Two complementary subsets: GUI parsing and hallucination-focused grounding, with public evaluation code and data.
-  - *URL*: https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Exposing_and_Evaluating_Hallucinations_for_GUI_Grounding_CVPR_2026_paper.pdf ; https://github.com/ant-research/GUIHalluBench
 
 - **PSPA-Bench**
   - *Description*: A benchmark for personalized smartphone GUI agents, designed to measure adaptation to individual workflows, preferences, and long-term context.
@@ -116,30 +161,40 @@ A curated list of datasets for training GUI agents—AI systems that automate in
   - *Data*: 67.5 hours of screen recordings from 120 novice-user demonstrations with think-aloud narration across 10 software applications.
   - *URL*: https://arxiv.org/abs/2603.25864 ; https://huggingface.co/datasets/saelyne/GuideBench
 
+- **CUA-Suite / VideoCUA**
+  - *Description*: A human-demonstration training dataset for professional desktop computer use, preserving continuous screen video and interaction dynamics.
+  - *Data*: Approximately 10K tasks across 87 desktop applications in 12 categories, with 55 hours of 30-fps screen recordings, about 6M frames, cursor trajectories, and multi-level reasoning annotations.
+  - *URL*: https://arxiv.org/abs/2603.24440 ; https://huggingface.co/datasets/ServiceNow/VideoCUA
+
+- **CUA-Suite / GroundCUA**
+  - *Description*: A desktop GUI grounding dataset for training and evaluating pixel-level UI element localization and screen parsing in professional applications.
+  - *Data*: The paper reports 56K annotated desktop screenshots and more than 3.6M UI-element annotations; the VideoCUA dataset card describes a larger 5M+ annotation figure for GroundCUA.
+  - *URL*: https://arxiv.org/abs/2603.24440 ; https://huggingface.co/datasets/ServiceNow/VideoCUA
+
 - **GUI-CEval**
   - *Description*: A hierarchical Chinese benchmark evaluating the full mobile-agent capability chain on physical devices, from perception and planning to execution and self-evaluation.
   - *Data*: Tasks collected and manually verified across 201 mainstream apps and four device types.
   - *URL*: https://arxiv.org/abs/2603.15039
 
-- **ProBench**
-  - *Description*: A mobile GUI benchmark that evaluates both final state and action process, addressing cases where an agent reaches the correct state through an invalid workflow.
-  - *Data*: More than 200 challenging mobile tasks covering common scenarios, with both state-related and process-related evaluation.
-  - *URL*: https://ojs.aaai.org/index.php/AAAI/article/view/39974
+- **CMGUI / CMGUI-Bench**
+  - *Description*: A Chinese mobile GUI trajectory dataset and navigation benchmark for training and evaluating agents on real Android applications.
+  - *Data*: 18K training trajectories and 98K steps across 50+ apps; benchmark of 386 trajectories and 2,547 steps across 44 apps, with human-verified actions, target bounding boxes, and multiple valid actions where applicable. CC BY 4.0.
+  - *URL*: https://arxiv.org/abs/2603.08533 ; https://huggingface.co/datasets/alibabagroup/CMGUI
 
 - **AmbiBench**
   - *Description*: A mobile GUI benchmark for ambiguous, evolving, and multi-turn user instructions in real-world applications.
   - *Data*: 240 ecologically valid tasks across 25 applications, evaluated with the MUSE multi-agent user-satisfaction evaluator.
   - *URL*: https://arxiv.org/abs/2602.11750
 
+- **AndroidCode (Code2World)**
+  - *Description*: A GUI world-model training dataset that represents Android interface states as renderable HTML for action-conditioned next-state prediction.
+  - *Data*: More than 80K screen-action pairs described in the paper, generated from mobile trajectories and refined through visual-feedback-based code revision.
+  - *URL*: https://arxiv.org/abs/2602.09856 ; https://github.com/AMAP-ML/Code2World ; https://huggingface.co/datasets/GD-ML/AndroidCode
+
 - **MemGUI-Bench**
   - *Description*: A memory-centric benchmark for mobile GUI agents operating across dynamic environments and multiple sessions.
   - *Data*: 128 tasks across 26 applications; 89.8% require cross-temporal or cross-spatial memory.
   - *URL*: https://arxiv.org/abs/2602.06075
-
-- **VenusBench-Mobile**
-  - *Description*: A challenging, user-centric online benchmark with capability diagnostics for perception, understanding, decision-making, action, and memory.
-  - *Data*: 149 primary tasks across 27 open-source Android apps, 10 intent categories, and roughly 80 environment variations.
-  - *URL*: https://arxiv.org/abs/2604.06182 ; https://github.com/inclusionAI/UI-Venus/tree/VenusBench-Mobile
 
 - **MobileBench-OL**
   - *Description*: A real-world online benchmark for Chinese mobile GUI agents, covering execution, complex reasoning, long-tail behavior, and noise robustness.
@@ -156,6 +211,11 @@ A curated list of datasets for training GUI agents—AI systems that automate in
   - *Data*: GUI-Drag contains 161K synthesized training examples; ScreenDrag contains 5,333 evaluation examples across three levels of interface context.
   - *URL*: https://arxiv.org/abs/2601.06031 ; https://huggingface.co/datasets/osunlp/GUI-Drag-dataset
 
+- **ProBench**
+  - *Description*: A mobile GUI benchmark that evaluates both final state and action process, addressing cases where an agent reaches the correct state through an invalid workflow.
+  - *Data*: More than 200 challenging mobile tasks covering common scenarios, with both state-related and process-related evaluation.
+  - *URL*: https://ojs.aaai.org/index.php/AAAI/article/view/39974
+ 
 ---
 
 ## 2025
