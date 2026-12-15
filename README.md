@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="banner.png" width="100%" alt="GUI Agent Datasets">
+</p>
+
 # Awesome GUI Agent Datasets for Computer-Use and Phone-Use
 
 A curated list of datasets for training GUI agents—AI systems that automate interactions with graphical user interfaces on computers, phones, and browsers. Sorted by year (most recent first).
